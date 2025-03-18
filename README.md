@@ -29,6 +29,9 @@
 3. 개인화 스크립트를 실행합니다:
 
    ```bash
+   # uv 설치
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   uv sync --group setup --no-install-project
    python scripts/personalize.py
    ```
 
@@ -49,6 +52,7 @@
 3. 의존성 설치 및 활성화:
 
    ```bash
+   apt install -y build-essential cmake pybind11-dev
    uv sync
    source .venv/bin/activate
    ```

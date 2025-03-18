@@ -6,11 +6,15 @@ import subprocess
 import sys
 
 import packaging.version
+import pybind11
 from setuptools import Extension, setup
 from setuptools.command.build_ext import build_ext
 
-sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
-version_module = importlib.import_module("my_project.version")
+version_module_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), "my_project", "version.py")
+spec = importlib.util.spec_from_file_location("version", version_module_path)  # type: ignore
+version_module = importlib.util.module_from_spec(spec)  # type: ignore
+sys.modules["version"] = version_module
+spec.loader.exec_module(version_module)  # type: ignore
 version_content = version_module.__version__
 package_version = packaging.version.parse(version_content)
 setup.version = str(package_version)
@@ -49,6 +53,9 @@ class CMakeBuild(build_ext):
         # 현재 실행 중인 Python 인터프리터의 정보를 가져옴
 
         cmake_args = [f"-DCMAKE_LIBRARY_OUTPUT_DIRECTORY={extdir}", "-DCMAKE_BUILD_TYPE=Release"]
+        # Add pybind11 path to CMAKE_PREFIX_PATH
+        pybind11_cmake_dir = pybind11.get_cmake_dir()
+        cmake_args.append(f"-Dpybind11_DIR={pybind11_cmake_dir}")
 
         subprocess.check_call(["cmake", ext.sourcedir] + cmake_args, cwd=build_temp)
 

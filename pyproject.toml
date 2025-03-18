@@ -21,7 +21,6 @@ build-backend = "setuptools.build_meta"
 packages = ["my_project"]
 
 [dependency-groups]
-build = ["cmake>=3.31.6", "setuptools>=75.8.2"]
 dev = [
     "mypy>=1.15.0",
     "packaging>=24.2",
