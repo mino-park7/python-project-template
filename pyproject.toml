@@ -113,7 +113,7 @@ addopts = [
     "--cov=my_project",
     "-n=4",
 ]
-testpaths = ["tests"] # Directory containing test files
+testpaths = ["tests/python"] # Directory containing test files
 python_files = ["test_*.py", "*_test.py"] # Test file patterns
 python_classes = ["Test*"]
 python_functions = ["test_*"]
