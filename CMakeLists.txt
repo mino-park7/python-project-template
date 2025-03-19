@@ -12,7 +12,7 @@ find_package(pybind11 CONFIG REQUIRED)
 # Python 모듈 생성
 pybind11_add_module(my_project_core MODULE
     csrc/main.cpp
-    python/bindings.cpp
+    csrc/python/bindings.cpp
 )
 
 # include 디렉토리 추가
