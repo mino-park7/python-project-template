@@ -75,10 +75,10 @@
   ```bash
    # 린팅
    ruff check .
-   
+
    # 포맷팅
    ruff format .
-   
+
    # 타입 체크
    mypy .
 

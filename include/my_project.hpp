@@ -1,14 +1,14 @@
 #ifndef PROJECT_HPP
 #define PROJECT_HPP
 
-namespace myproject {
+namespace my_project {
 
 class Calculator {
-public:
+   public:
     double add(double a, double b);
     double subtract(double a, double b);
 };
 
-} // namespace myproject
+}  // namespace my_project
 
-#endif // PROJECT_HPP
+#endif  // PROJECT_HPP
