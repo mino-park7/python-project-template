@@ -6,7 +6,7 @@ on:
 
 jobs:
   test:
-    runs-on: [ubuntu-latest]
+    runs-on: [self-hosted]
     steps:
       - uses: actions/checkout@v4.2.2
         with:
@@ -16,4 +16,15 @@ jobs:
         with:
           version: "0.6.5"
       - name: Run tests
-        run: uv run pytest
+        run: uv run pytest --cov=my_project --junitxml=ci_test_report.xml --cov-report "xml:coverage.xml" | tee pytest-coverage.txt
+      - name: Comment unit-test result (pass rate / coverage)
+        uses: MishaKav/pytest-coverage-comment@v1
+        if: always()
+        with:
+          pytest-coverage-path: pytest-coverage.txt
+          pytest-xml-coverage-path: coverage.xml
+          title: my_project Unit Test
+          create-new-comment: false
+          report-only-changed-files: true
+          junitxml-path: ci_test_report.xml
+          junitxml-title: my_project Unit Test Summary

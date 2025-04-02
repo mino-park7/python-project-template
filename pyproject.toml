@@ -102,15 +102,13 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 log_level = "INFO"
 addopts = [
-    "--durations=0",     # Show durations of each test
-    "--strict-markers",  # Warn if unregistered markers are used
-    "--tb=short",        # Short traceback format
-    "-ra",               # Show all test results summary (failures, skips, etc.)
-    "--showlocals",      # Show local variables on failure
-    "-vv",               # Show verbose output
+    "--durations=0",    # Show durations of each test
+    "--strict-markers", # Warn if unregistered markers are used
+    "--tb=short",       # Short traceback format
+    "-ra",              # Show all test results summary (failures, skips, etc.)
+    "--showlocals",     # Show local variables on failure
+    "-vv",              # Show verbose output
     "--color=yes",
-    "--cov-report=html",
-    "--cov=my_project",
     "-n=4",
 ]
 testpaths = ["tests/python"] # Directory containing test files
