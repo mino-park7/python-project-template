@@ -1,12 +1,14 @@
 name: Release
 
 on:
-  push:
-    tags:
-      - "v*.*.*"
+  pull_request:
+    types: [closed]
+    branches:
+      - main
 
 jobs:
-  release:
+  create-tag-and-release:
+    if: github.event.pull_request.merged == true && startsWith(github.head_ref, 'release/')
     runs-on: [self-hosted]
     permissions:
       contents: write
@@ -18,9 +20,16 @@ jobs:
 
       - name: Set up environment variables
         run: |
-          echo "TAG=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
+          echo "TAG=${GITHUB_HEAD_REF#release/}" >> $GITHUB_ENV
 
       - uses: astral-sh/setup-uv@v5
+
+      - name: Create release tag
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git tag ${{ env.TAG }}
+          git push origin ${{ env.TAG }}
 
       - name: Download build artifacts
         uses: actions/download-artifact@v4
