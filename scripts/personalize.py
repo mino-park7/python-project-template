@@ -115,7 +115,8 @@ def main(github_org: str, github_repo: str, package_name: str, yes: bool = False
 
     # Rename 'my_project' directory to `package_dir_name`.
     if not dry_run:
-        (REPO_BASE / "my_project").replace(REPO_BASE / package_dir_name)
+        # Rename files containing my_project in their name
+        rename_files_with_pattern(REPO_BASE, "my_project", package_dir_name, dry_run)
     else:
         print(f"Renaming 'my_project' directory to '{package_dir_name}'")
 
@@ -199,6 +200,25 @@ def personalize_file(path: Path, dry_run: bool, replacements: List[Tuple[str, st
                 file.write(filedata)
         else:
             print(f"Updating {path}")
+
+
+def rename_files_with_pattern(dir: Path, old_pattern: str, new_pattern: str, dry_run: bool = False) -> None:
+    """Rename files containing old_pattern in their name to use new_pattern instead.
+
+    Args:
+        dir (Path): The directory to search in.
+        old_pattern (str): The pattern to replace in filenames.
+        new_pattern (str): The pattern to use as replacement.
+        dry_run (bool): If True, only print what would be done without making changes.
+    """
+    for path in dir.rglob("*"):
+        if (path.is_file() or path.is_dir()) and old_pattern in path.name:
+            new_name = path.name.replace(old_pattern, new_pattern)
+            new_path = path.parent / new_name
+            if not dry_run:
+                path.rename(new_path)
+            else:
+                print(f"Would rename {path} to {new_path}")
 
 
 if __name__ == "__main__":
