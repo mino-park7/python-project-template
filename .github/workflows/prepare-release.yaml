@@ -6,6 +6,7 @@ on:
 
 jobs:
   build-package:
+    if: startsWith(github.head_ref, 'release/')
     runs-on: [self-hosted]
 
     steps:
@@ -17,14 +18,7 @@ jobs:
           echo "TAG=${GITHUB_HEAD_REF#release/v}" >> $GITHUB_ENV
       - uses: astral-sh/setup-uv@v5
       - name: Run unit test
-        run: uv run pytest
-      - name: build package
         run: |
-          uv build --python 3.10
-          uv build --python 3.11
-          uv build --python 3.12
-      - name: Upload package to github artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: my_project-${{ env.TAG }}
-          path: dist/my_project-${{ env.TAG }}-*.whl
+          uv run --python 3.10 pytest
+          uv run --python 3.11 pytest
+          uv run --python 3.12 pytest
