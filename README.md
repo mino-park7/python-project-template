@@ -114,6 +114,5 @@
 
 - `CI-test.yaml`: 테스트 자동화
 - `pre-commit.yaml`: pre-commit 검사
-- `create-release-tag.yaml`: 릴리즈 태그 생성
 - `prepare-release.yaml`: 릴리즈 준비
 - `release.yaml`: 릴리즈 배포
