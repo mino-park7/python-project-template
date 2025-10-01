@@ -1,5 +1,8 @@
+from importlib.metadata import version
+
 from .lib.my_project_core import Calculator
-from .version import __version__
+
+__version__ = version("my_project")
 
 __all__ = ["Calculator", "__version__"]
 

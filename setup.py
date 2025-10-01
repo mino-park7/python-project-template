@@ -103,7 +103,6 @@ class CMakeBuild(build_ext):
 setup(
     name="my_project",
     packages=["my_project"],
-    version=setup.version,
     ext_modules=[CMakeExtension("my_project.lib.my_project_core")],
     cmdclass={"build_ext": CMakeBuild},
     zip_safe=False,

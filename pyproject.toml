@@ -1,6 +1,6 @@
 [project]
 name = "my_project"
-dynamic = ["version"]
+version = "0.0.0"
 description = "Python bindings for my_project C++ library"
 readme = "README.md"
 authors = [{ name = "Your Name", email = "your.email@example.com" }]
