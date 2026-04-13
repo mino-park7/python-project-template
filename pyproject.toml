@@ -13,7 +13,7 @@ requires = [
     "wheel",
     "cmake>=3.10",
     "pybind11>=2.6.0",
-    "packaging>=24.2",
+    "packaging>=26.0",
 ]
 build-backend = "setuptools.build_meta"
 
@@ -23,7 +23,7 @@ packages = ["my_project"]
 [dependency-groups]
 dev = [
     "mypy>=1.15.0",
-    "packaging>=24.2",
+    "packaging>=26.0",
     "pre-commit>=4.1.0",
     "pytest>=8.3.5",
     "pytest-cov>=6.0.0",
